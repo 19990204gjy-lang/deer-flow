@@ -1,0 +1,68 @@
+{
+  "biz_model_name": "销货单",
+  "formulas": [
+    {
+      "field_name": "折扣后单价",
+      "field_path": "sales_doc.sales_doc_d.discd_price",
+      "trigger_points": ["setDefault", "edit"],
+      "enabled": true,
+      "calc_logic": "单价×折扣率，保留2位小数后转数字"
+    },
+    {
+      "field_name": "金额",
+      "field_path": "sales_doc.sales_doc_d.amt",
+      "trigger_points": ["setDefault", "dataSourceChanged", "edit"],
+      "enabled": true,
+      "calc_logic": "折扣后单价×业务数量，若单价、折扣率、业务数量发生变化则重新计算，保留2位小数后转数字"
+    },
+    {
+      "field_name": "折扣额",
+      "field_path": "sales_doc.sales_doc_d.disc_amt",
+      "trigger_points": ["setDefault", "dataSourceChanged", "edit"],
+      "enabled": true,
+      "calc_logic": "业务数量×(单价-折扣后单价)，若单价、折扣率、业务数量发生变化则重新计算，保留2位小数后转数字"
+    },
+    {
+      "field_name": "无税金额（原币）",
+      "field_path": "sales_doc.sales_doc_d.untax_amt_tc",
+      "trigger_points": ["setDefault", "edit"],
+      "enabled": true,
+      "calc_logic": "商品类型为赠品或备品时默认为0，否则通过拆税计算得到未税金额（原币），保留2位小数后转数字"
+    },
+    {
+      "field_name": "税额（原币）",
+      "field_path": "sales_doc.sales_doc_d.tax_tc",
+      "trigger_points": ["setDefault", "edit"],
+      "enabled": true,
+      "calc_logic": "通过拆税计算得到税额（原币），保留2位小数后转数字"
+    },
+    {
+      "field_name": "价税合计（原币）",
+      "field_path": "sales_doc.sales_doc_d.tawt_tc",
+      "trigger_points": ["setDefault", "edit"],
+      "enabled": true,
+      "calc_logic": "税额（原币）+无税金额（原币），保留2位小数后转数字"
+    },
+    {
+      "field_name": "无税金额（本币）",
+      "field_path": "sales_doc.sales_doc_d.untax_amt_fc",
+      "trigger_points": ["setDefault", "edit"],
+      "enabled": true,
+      "calc_logic": "货币为记账本位币时等于无税金额（原币），否则按汇率换算得到无税金额（本币），保留2位小数后转数字"
+    },
+    {
+      "field_name": "税额（本币）",
+      "field_path": "sales_doc.sales_doc_d.tax_fc",
+      "trigger_points": ["setDefault", "edit"],
+      "enabled": true,
+      "calc_logic": "货币为记账本位币时等于税额（原币），否则按汇率换算得到税额（本币），保留2位小数后转数字"
+    },
+    {
+      "field_name": "价税合计（本币）",
+      "field_path": "sales_doc.sales_doc_d.tawt_fc",
+      "trigger_points": ["setDefault", "edit"],
+      "enabled": true,
+      "calc_logic": "税额（本币）+无税金额（本币），保留2位小数后转数字"
+    }
+  ]
+}

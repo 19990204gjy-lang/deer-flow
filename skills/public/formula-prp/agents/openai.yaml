@@ -1,0 +1,4 @@
+interface:
+  display_name: "Formula PRP"
+  short_description: "Generate formula PRP Markdown from Digiwin PRD specs."
+  default_prompt: "Generate a PRP-FORMULA markdown document for a PRD file number."
